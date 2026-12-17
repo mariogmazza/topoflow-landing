@@ -3,8 +3,8 @@
 Field notes in. A checked plat out.
 
 The public landing page for **TopoFlow**, the survey-office app built and used at
-Stephenson, Wilcox & Associates (Palm Coast, Florida): handwritten field sheets
-in, a drafter-checked, PSM-approved plat out of CADCraft.
+any survey office: handwritten field sheets in, a drafter-checked,
+PSM-approved plat out of CAD.
 
 - `index.html` — the landing page
 - `login.html` — the TopoFlow sign-in front door (demo form; connects to the

@@ -1,15 +1,35 @@
 // TopoFlow landing — small, plain interactions. No frameworks.
 (function () {
-  // Mobile menu
+  // Mobile menu: closes when you pick something, scroll the page (either
+  // direction), tap outside it, or press Escape.
   var btn = document.getElementById('menuBtn');
   var nav = document.getElementById('mobileNav');
   if (btn && nav) {
+    var closeMenu = function () {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    };
     btn.addEventListener('click', function () {
       var open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // Picking a destination closes it.
     nav.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') nav.classList.remove('open');
+      if (e.target.tagName === 'A') closeMenu();
+    });
+    // Any scrolling closes it, up or down.
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (!nav.classList.contains('open') || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { closeMenu(); ticking = false; });
+    }, { passive: true });
+    // Tap anywhere outside the menu or button closes it.
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
     });
   }
 
